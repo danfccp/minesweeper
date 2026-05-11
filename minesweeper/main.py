@@ -4,7 +4,8 @@ def fieldmaker(difficulty = 'easy'):
     """
     Makes minesweep field (matrix), with mines randomly inserted - O(n)!
     Currently missing features: 
-    - A value on each position indicating how many adjacent mines exist.
+    - A value on each position indicating how many adjacent mines exist. Could maybe do a tuple at each position,
+    something like (isMine, adjacentMineCount), but explore other avenues!
     - Input validation
     """
     # make an empty field

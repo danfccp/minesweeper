@@ -23,13 +23,14 @@ def fieldmaker(difficulty = 'easy'):
     something like (isMine, adjacentmineTotal), but explore other avenues!
     - Input validation
     """
-    # make an empty field
+    #difficulty selection mapping
     difficultyMap = {        #makes it possible to select game difficulty, tuples are (dimensions, mine count)
         'easy': (8, 10),
         'medium': (15, 40),
         'hard': (22, 99)
     }
     dimensions, mineTotal = difficultyMap[difficulty]
+    #make an empty field
     field = [[cell() for _ in range(dimensions)] for _ in range(dimensions)]    #generate mine positions
     filled = set() # gonna be filled with (row, col) tuples
     for _ in range(mineTotal):
@@ -40,7 +41,14 @@ def fieldmaker(difficulty = 'easy'):
                 filled.add((row, col))    #add position to the set if it doesn't already exist
                 field[row][col].assignMine()       #and then add the mine to the field
                 break
+    # add adjacent mine counting to complete the field making process:
+    for mineRow, mineCol in filled:                                     #direct access to mine positions
+        for directionRow in (-1, 0, 1):                                 #compute vertical moves
+            for directionCol in (-1, 0, 1):                             #and horizontal onestoo
+                if directionRow == directionCol:                        #if we didn't move, go to next iteration
+                    continue
+                nr, nc = mineRow + directionRow, mineCol + directionCol #look at the current cell
+                if 0 <= nr < dimensions and 0 <= nc < dimensions:       #if its within boundaries of the field
+                    field[nr][nc].incrementMineCount()                  #increment 1 to its adjacent mine count
+                
     return field
-
-test = fieldmaker()
-print(test)

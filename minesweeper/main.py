@@ -43,7 +43,7 @@ def fieldmaker(difficulty = 'easy'):
     for mineRow, mineCol in filled:                                     #direct access to mine positions
         for directionRow in (-1, 0, 1):                                 #compute vertical moves
             for directionCol in (-1, 0, 1):                             #and horizontal onestoo
-                if directionRow == directionCol:                        #if we didn't move, go to next iteration
+                if directionRow == 0 and directionCol == 0:                        #if we didn't move, go to next iteration
                     continue
                 nr, nc = mineRow + directionRow, mineCol + directionCol #look at the current cell
                 if 0 <= nr < dimensions and 0 <= nc < dimensions:       #if its within boundaries of the field
